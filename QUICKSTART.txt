@@ -1,0 +1,111 @@
+╔═══════════════════════════════════════════════════════════════╗
+║           MURREE TOURIST GUIDER - QUICK START GUIDE          ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🚀 HOW TO RUN THE WEBSITE:
+
+Method 1: Double-Click
+   → Simply double-click on "index.html" file
+
+Method 2: Right-Click
+   → Right-click on "index.html"
+   → Select "Open with" → Choose your browser
+
+Method 3: Drag and Drop
+   → Drag "index.html" file into your browser window
+
+Method 4: Command Line
+   → Open PowerShell in this folder
+   → Type: start index.html
+   → Press Enter
+
+
+📋 WHAT'S INCLUDED:
+
+✓ index.html  - Main website file (all pages in one file)
+✓ style.css   - Complete styling and design
+✓ script.js   - Functionality and localStorage backend
+✓ README.md   - Detailed documentation
+
+
+🌟 KEY FEATURES:
+
+✓ Fully Responsive Design (works on all devices)
+✓ Light/Dark Mode Toggle
+✓ Add/Remove Favorites (saved in browser)
+✓ Contact Form (saves messages locally)
+✓ Hotel Search & Filter
+✓ Photo Gallery with Lightbox
+✓ Smooth Animations
+✓ No Installation Required!
+
+
+💡 QUICK TIPS:
+
+1. Add Favorites:
+   Go to Attractions → Click "Add to Favorites"
+
+2. Search Hotels:
+   Go to Hotels → Use search box or price filter
+
+3. View Gallery:
+   Go to Gallery → Click any image for full view
+   Use arrow keys to navigate
+
+4. Send Message:
+   Go to Contact → Fill form → Submit
+   Click "View All Messages" to see saved messages
+
+5. Toggle Theme:
+   Click moon/sun icon in navigation bar
+
+6. Clear Data:
+   - Favorites: Click "Clear All Favorites" button
+   - Messages: Click "Clear Messages" button
+
+
+📱 BROWSER SUPPORT:
+
+✓ Google Chrome (Recommended)
+✓ Mozilla Firefox
+✓ Microsoft Edge
+✓ Safari
+✓ Opera
+
+
+⚠️ IMPORTANT NOTES:
+
+• Internet connection required for:
+  - Loading images (from Unsplash)
+  - Loading fonts (Google Fonts)
+  - Loading icons (Font Awesome)
+
+• Data storage:
+  - Uses browser's localStorage
+  - Data persists after closing browser
+  - Clearing browser data will remove saved items
+  - Private/Incognito mode may not save data
+
+
+🐛 TROUBLESHOOTING:
+
+Problem: Website not opening
+Solution: Make sure all files are in same folder
+
+Problem: No images showing
+Solution: Check internet connection
+
+Problem: Favorites not saving
+Solution: Check if localStorage is enabled in browser
+
+
+📧 NEED HELP?
+
+Check README.md for detailed documentation
+
+
+═══════════════════════════════════════════════════════════════
+
+Enjoy exploring Murree! 🏔️
+
+═══════════════════════════════════════════════════════════════

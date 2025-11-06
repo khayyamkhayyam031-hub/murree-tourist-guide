@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murree Tourist Guider - Explore Beautiful Murree</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader"></div>
+        <p>Loading Murree Tourist Guider...</p>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-mountain"></i>
+                <span>Murree Tourist Guider</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#attractions" class="nav-link">Attractions</a></li>
+                <li><a href="#hotels" class="nav-link">Hotels</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#favorites" class="nav-link"><i class="fas fa-heart"></i> Favorites</a></li>
+                <li><a href="#bookings" class="nav-link"><i class="fas fa-calendar-check"></i> My Bookings</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Murree</h1>
+            <p class="hero-subtitle">Discover the Queen of Hills - Experience Nature's Beauty</p>
+            <button class="btn btn-primary" onclick="scrollToSection('attractions')">Explore Attractions</button>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Top Destinations Section -->
+    <section class="top-destinations container">
+        <h2 class="section-title">Top Destinations</h2>
+        <div class="destinations-grid">
+            <div class="destination-card" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500" alt="Pindi Point">
+                <div class="destination-info">
+                    <h3>Pindi Point</h3>
+                    <p>Breathtaking panoramic views of valleys and mountains</p>
+                </div>
+            </div>
+            <div class="destination-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1464207687429-7505649dae38?w=500" alt="Mall Road">
+                <div class="destination-info">
+                    <h3>Mall Road</h3>
+                    <p>Shopping hub with colonial architecture</p>
+                </div>
+            </div>
+            <div class="destination-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500" alt="Patriata">
+                <div class="destination-info">
+                    <h3>Patriata (New Murree)</h3>
+                    <p>Cable car rides and chairlift adventures</p>
+                </div>
+            </div>
+            <div class="destination-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500" alt="Kashmir Point">
+                <div class="destination-info">
+                    <h3>Kashmir Point</h3>
+                    <p>Stunning views of Kashmir Valley</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section class="attractions-section" id="attractions">
+        <div class="container">
+            <h2 class="section-title">All Attractions</h2>
+            <div class="attractions-grid" id="attractionsGrid">
+                <!-- Attractions will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels Section -->
+    <section class="hotels-section" id="hotels">
+        <div class="container">
+            <h2 class="section-title">Recommended Hotels</h2>
+            <div class="search-filter">
+                <input type="text" id="hotelSearch" placeholder="Search hotels by name..." class="search-input">
+                <select id="priceFilter" class="filter-select">
+                    <option value="all">All Prices</option>
+                    <option value="budget">Budget (Under PKR 5000)</option>
+                    <option value="mid">Mid-Range (PKR 5000-10000)</option>
+                    <option value="luxury">Luxury (Above PKR 10000)</option>
+                </select>
+            </div>
+            <div class="hotels-grid" id="hotelsGrid">
+                <!-- Hotels will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Photo Gallery</h2>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery images will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img src="" alt="" id="lightboxImg">
+        <div class="lightbox-controls">
+            <button class="lightbox-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+            <button class="lightbox-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Favorites Section -->
+    <section class="favorites-section" id="favorites">
+        <div class="container">
+            <h2 class="section-title">Your Favorites</h2>
+            <button class="btn btn-danger" id="clearFavorites">Clear All Favorites</button>
+            <div class="favorites-grid" id="favoritesGrid">
+                <!-- Favorites will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Bookings Dashboard Section -->
+    <section class="bookings-section" id="bookings">
+        <div class="container">
+            <h2 class="section-title">My Bookings</h2>
+            <div class="bookings-controls">
+                <button class="btn btn-secondary" id="viewBookings">View All Bookings</button>
+                <button class="btn btn-danger" id="clearBookings">Clear All Bookings</button>
+            </div>
+            <div class="bookings-grid" id="bookingsGrid">
+                <!-- Bookings will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Address</h3>
+                            <p>Mall Road, Murree, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+92 51 9269271</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@murreetouristguider.com</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="userName" required placeholder=" ">
+                        <label for="userName">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="userEmail" required placeholder=" ">
+                        <label for="userEmail">Your Email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="userPhone" required placeholder=" " pattern="[0-9+\-\s()]+">
+                        <label for="userPhone">Phone Number</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="userSubject" required placeholder=" ">
+                        <label for="userSubject">Subject</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="userMessage" rows="5" required placeholder=" "></textarea>
+                        <label for="userMessage">Your Message</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+            <div class="messages-section">
+                <h3>Stored Messages</h3>
+                <button class="btn btn-secondary" id="viewMessages">View All Messages</button>
+                <button class="btn btn-danger" id="clearMessages">Clear Messages</button>
+                <div id="messagesDisplay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Murree Tourist Guider</h3>
+                    <p>Your ultimate guide to exploring the beauty of Murree, Pakistan.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#attractions">Attractions</a></li>
+                        <li><a href="#hotels">Hotels</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://facebook.com/murreetouristguider" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/murreetouristguider" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/murreeguider" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com/@murreetouristguider" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/923001234567" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Murree Tourist Guider. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <h2><i class="fas fa-hotel"></i> Book Your Stay</h2>
+            <div class="hotel-details" id="modalHotelDetails">
+                <!-- Hotel details will be loaded here -->
+            </div>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkIn">Check-In Date</label>
+                        <input type="date" id="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOut">Check-Out Date</label>
+                        <input type="date" id="checkOut" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="roomType">Room Type</label>
+                        <select id="roomType" required>
+                            <option value="">Select Room Type</option>
+                            <option value="single" data-price="0">Single Room (1 Bed)</option>
+                            <option value="double" data-price="1500">Double Room (2 Beds) +PKR 1,500</option>
+                            <option value="family" data-price="3000">Family Suite (3-4 Beds) +PKR 3,000</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <select id="guests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestName">Full Name</label>
+                        <input type="text" id="guestName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="guestEmail">Email Address</label>
+                        <input type="email" id="guestEmail" required placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestPhone">Phone Number</label>
+                        <input type="tel" id="guestPhone" required placeholder="+92 300 1234567">
+                    </div>
+                    <div class="form-group">
+                        <label for="guestType">Booking For</label>
+                        <select id="guestType" required>
+                            <option value="person">Individual</option>
+                            <option value="family">Family</option>
+                            <option value="couple">Couple</option>
+                            <option value="group">Group</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests (Optional)</label>
+                    <textarea id="specialRequests" rows="3" placeholder="Any special requirements..."></textarea>
+                </div>
+
+                <div class="price-summary">
+                    <div class="price-item">
+                        <span>Base Price:</span>
+                        <span id="basePrice">PKR 0</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Number of Nights:</span>
+                        <span id="nights">0</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Room Charges:</span>
+                        <span id="roomCharges">PKR 0</span>
+                    </div>
+                    <div class="price-item total">
+                        <span>Total Amount:</span>
+                        <span id="totalPrice">PKR 0</span>
+                    </div>
+                </div>
+
+                <div class="payment-section">
+                    <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="credit" required>
+                            <div class="payment-card">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Credit Card</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="debit" required>
+                            <div class="payment-card">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Debit Card</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="jazzcash" required>
+                            <div class="payment-card">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>JazzCash</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="easypaisa" required>
+                            <div class="payment-card">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>EasyPaisa</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBooking">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Confirm Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hotel Location Map Modal -->
+    <div class="modal" id="mapModal">
+        <div class="modal-content map-modal">
+            <span class="modal-close" id="mapModalClose">&times;</span>
+            <h2><i class="fas fa-map-marker-alt"></i> Hotel Location</h2>
+            <div id="hotelMap" class="hotel-map"></div>
+            <div class="map-info" id="mapInfo"></div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+    <script src="booking-system.js"></script>
+</body>
+</html>
